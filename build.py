@@ -5,7 +5,8 @@ import json, html, urllib.parse, datetime, pathlib
 
 ROOT = pathlib.Path(__file__).parent
 D = lambda n: json.loads((ROOT / 'data' / n).read_text())
-tracks, people, news, partners = D('tracks.json'), D('people.json'), D('news.json'), D('partners.json')
+tracks, people, news, partners, positions = D('tracks.json'), D('people.json'), D('news.json'), D('partners.json'), D('positions.json')
+news.sort(key=lambda n: n['date'], reverse=True)
 PI = people['pi'][0]
 CONTACT = PI['email']
 e = html.escape
@@ -23,7 +24,7 @@ def link(p):
     return 'https://scholar.google.com/scholar?q=' + urllib.parse.quote('"' + p['title'] + '"')
 
 NAV = [('index.html', 'Home'), ('research.html', 'Research'), ('people.html', 'People'),
-       ('publications.html', 'Publications'), ('news.html', 'News'), ('contact.html', 'Contact')]
+       ('publications.html', 'Publications'), ('news.html', 'News'), ('positions.html', 'Open positions'), ('contact.html', 'Contact')]
 SYMBOL = (ROOT / 'assets/brand/asl-symbol-white.svg').read_text().replace('<svg ', '<svg class="mark" role="img" aria-label="ASL" ', 1)
 CREDITS = 'Photographs © Autonomous Systems Lab. Partner logos belong to their owners.'
 
@@ -99,13 +100,18 @@ for t in tracks:
 allp = sorted((p for t in tracks for p in t['papers']), key=lambda p: p['date'], reverse=True)
 n_partners = len(partners['academic']) + len(partners['industry'])
 
+def ndate(n):
+    return n.get('when') or when(n['date'])
 def news_grid(items, r='{r}'):
     lis = []
     for i, n in enumerate(items):
-        cls = ' class="portrait"' if 'emirates' in n['image'] else ''
-        t = f'<time datetime="{n["date"]}">{when(n["date"])}</time>' if n['date'] else ''
-        lis.append(f'<li{cls} data-r style="--i:{i}"><div class="ph"><img src="{r}assets/img/{n["image"]}" alt="{e(n["alt"])}" loading="lazy" width="1200" height="900"></div><h3>{e(n["title"])}</h3>{t}<p>{e(n["text"])}</p></li>')
-    return '<ul class="news-grid">' + ''.join(lis) + '</ul>'
+        if n['images']:
+            src, alt = n['images'][0]
+            media = f'<div class="ph"><img src="{r}assets/img/{src}" alt="{e(alt)}" loading="lazy" width="1200" height="900"></div>'
+        else:
+            media = f'<div class="ph soon"><span>{"Coming up" if n.get("upcoming") else ""}</span><b>{e(ndate(n))}</b></div>'
+        lis.append(f'<li data-r style="--i:{i}">{media}<h3>{e(n["title"])}</h3><time datetime="{n["date"]}">{e(ndate(n))}</time><p>{e(n["text"])}</p></li>')
+    return '<ul class="news-grid two">' + ''.join(lis) + '</ul>'
 
 def board(r='{r}'):
     a = ''.join(f'<li><img src="{r}assets/logos/{f}" alt="{e(n)}" width="300" height="200"></li>' for n, f in partners['academic'])
@@ -142,7 +148,7 @@ home = f'''
 
 <section class="sec" aria-labelledby="n-h" style="padding-top:0"><div class="wrap">
   <div class="sec-head"><h2 id="n-h" data-r>Latest news</h2><a class="more" href="{{r}}news.html">All news</a></div>
-  {news_grid(news[:3])}
+  {news_grid(news[:2])}
 </div></section>
 
 <section class="sec" aria-labelledby="p-h" style="padding-top:0"><div class="wrap">
@@ -217,12 +223,31 @@ pubs = f'''<section class="phead"><div class="wrap"><h1 data-r>Publications</h1>
 page('publications.html', 'Publications · Autonomous Systems Lab', 'Publications of the Autonomous Systems Lab, UAE University.', pubs, 'publications.html')
 
 # ---------- news
-nl = ''.join(f'''<li data-r><div class="ph"><img src="{{r}}assets/img/{n["image"]}" alt="{e(n["alt"])}" loading="lazy" width="1200" height="900"{" style=\"object-position:50% 22%\"" if "emirates" in n["image"] else ""}></div>
-  <div><h2>{e(n["title"])}</h2>{f'<time datetime="{n["date"]}">{when(n["date"])}</time>' if n["date"] else ''}<p>{e(n["text"])}</p></div></li>''' for n in news)
+def news_media(n):
+    if not n['images']:
+        return f'<div class="ph soon"><span>Coming up</span><b>{e(ndate(n))}</b></div>'
+    imgs = ''.join(f'<img src="{{r}}assets/img/{s}" alt="{e(a)}" loading="lazy" width="1200" height="900">' for s, a in n['images'])
+    return f'<div class="ph{" duo" if len(n["images"]) > 1 else ""}">{imgs}</div>'
+nl = ''.join(f'''<li><div data-r>{news_media(n)}</div><div><h2 data-r>{e(n["title"])}</h2><time data-r style="--i:1" datetime="{n["date"]}">{e(ndate(n))}</time><p data-r style="--i:2">{e(n["text"])}</p></div></li>''' for n in news)
 nws = f'''<section class="phead"><div class="wrap"><h1 data-r>News</h1>
-  <p class="lead" data-r style="--i:1">Funding, exhibitions and milestones from the lab.</p></div></section>
+  <p class="lead" data-r style="--i:1">Funding, exhibitions, patents and milestones from the lab.</p></div></section>
 <section class="sec" style="padding-top:0"><div class="wrap"><ul class="news-list">{nl}</ul></div></section>'''
 page('news.html', 'News · Autonomous Systems Lab', 'News from the Autonomous Systems Lab, UAE University.', nws, 'news.html')
+
+
+# ---------- open positions
+def plist(xs): return '<ul class="dots">' + ''.join(f'<li>{e(x)}</li>' for x in xs) + '</ul>' if xs else ''
+pl = ''.join(f'''<article class="job" id="{p["id"]}">
+  <div><h2 data-r>{e(p["title"])}</h2><p class="lead" data-r style="--i:1">{e(p["summary"])}</p>
+  <a class="btn" href="{e(p["apply"]["href"])}">{e(p["apply"]["text"])}</a></div>
+  <div data-r style="--i:2"><h3>Research areas</h3>{plist(p["areas"])}{f'<h3>Requirements</h3>{plist(p["requirements"])}' if p["requirements"] else ''}</div>
+</article>''' for p in positions)
+jobs = f'''<section class="phead"><div class="wrap"><h1 data-r>Open positions</h1>
+  <p class="lead" data-r style="--i:1">Join the lab at the College of Computing and AI, UAE University, in Al Ain.</p></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="jobs">{pl}</div>
+  <div class="ask" data-r><h2>Students and visiting researchers</h2><p>Undergraduate and master's students, and researchers who want to visit, can write to {e(PI["name"])} with their CV and interests.</p><a class="btn ghost" href="{{r}}contact.html">Get in touch</a></div>
+</div></section>'''
+page('positions.html', 'Open positions · Autonomous Systems Lab', 'PhD and postdoctoral positions at the Autonomous Systems Lab, UAE University.', jobs, 'positions.html')
 
 # ---------- contact
 opts = ''.join(f'<option>{e(t["name"])}</option>' for t in tracks)
@@ -248,4 +273,4 @@ ct = f'''<section class="phead"><div class="wrap"><h1 data-r>Contact</h1>
 </div></section>'''
 page('contact.html', 'Contact · Autonomous Systems Lab', 'Contact the Autonomous Systems Lab at UAE University.', ct, 'contact.html', cta=False)
 
-print('built', 6 + len(tracks), 'pages ·', len(allp), 'papers')
+print('built', 7 + len(tracks), 'pages ·', len(allp), 'papers')

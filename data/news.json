@@ -1,23 +1,62 @@
 [
  {
+  "date": "2026-12-07",
+  "when": "7–11 December 2026",
+  "title": "Two lab systems at GITEX Global",
+  "text": "The lab will show two of its systems at GITEX Global in Dubai: CropSage AI for crop health and CoralSense AI for coral reef monitoring.",
+  "images": [],
+  "upcoming": true
+ },
+ {
   "date": "2026-11-16",
   "title": "CropSage AI wins an R2C seed fund",
   "text": "CropSage AI, built in the lab, received AED 100,000 from UAEU's Research to Commercialization programme at UAEU-SIP Venture Day.",
-  "image": "r2c-seed-fund.jpg",
-  "alt": "The CropSage AI team receiving the R2C seed fund cheque on stage at UAEU-SIP Venture Day"
+  "images": [
+   [
+    "r2c-seed-fund.jpg",
+    "The CropSage AI team receiving the R2C seed fund cheque on stage at UAEU-SIP Venture Day"
+   ],
+   [
+    "r2c-cheque.jpg",
+    "The R2C cheque for AED 100,000 made out to CropSage AI, with the Venture Day award"
+   ]
+  ]
  },
  {
   "date": "2026-05",
   "title": "Agri-Sensei at Make it in the Emirates",
-  "text": "The lab exhibited Agri-Sensei, its plant disease detector, on the UAE University stand at Make it in the Emirates in Abu Dhabi.",
-  "image": "make-it-in-the-emirates.jpg",
-  "alt": "Dr. Mobeen Ur Rehman and Mustafa Al Juboori at the Agri-Sensei stand"
+  "text": "The lab exhibited Agri-Sensei, its plant disease detector, on the UAE University stand at Make it in the Emirates in Abu Dhabi, and presented it to H.E. Zaki Anwar Nusseibeh, Chancellor of UAE University, and H.E. Prof. Ahmed Ali Al Raeesi, Vice Chancellor.",
+  "images": [
+   [
+    "mie-chancellor-visit.jpg",
+    "Lab members presenting Agri-Sensei to the Chancellor and Vice Chancellor of UAE University"
+   ],
+   [
+    "make-it-in-the-emirates.jpg",
+    "Dr. Mobeen Ur Rehman and Mustafa Al Juboori at the Agri-Sensei stand"
+   ]
+  ]
  },
  {
-  "date": "",
-  "title": "Live demos on the UAEU stand at GITEX Global",
-  "text": "Lab members showed their systems to visitors and officials on the UAE University stand at GITEX.",
-  "image": "gitex-visit.jpg",
-  "alt": "Lab members presenting a demo on a laptop to officials at the UAEU stand at GITEX"
+  "date": "2025-10",
+  "title": "UAEU–EAD research grant win",
+  "text": "A student research team mentored by Dr. Mobeen Ur Rehman was selected as a winning project in the UAEU–EAD SDG Research Program, recognised at the IUCN World Conservation Congress in Abu Dhabi.",
+  "images": [
+   [
+    "ead-grant-certificate.jpg",
+    "Certificate of recognition from the UAEU–EAD SDG Research Program"
+   ]
+  ]
+ },
+ {
+  "date": "2025-10-27",
+  "title": "Patent granted in Korea",
+  "text": "A patent co-invented by Dr. Mobeen Ur Rehman on predicting N4-methylcytosine DNA modifications was granted by Korea's Ministry of Intellectual Property (patent 10-2878733), held by Jeonbuk National University.",
+  "images": [
+   [
+    "patent-certificate.jpg",
+    "Korean patent certificate number 10-2878733"
+   ]
+  ]
  }
 ]

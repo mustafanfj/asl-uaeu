@@ -1,0 +1,43 @@
+[
+ {
+  "id": "phd",
+  "title": "PhD fellowship",
+  "summary": "A funded PhD fellowship at the College of Computing and AI, UAE University, for highly motivated candidates with a strong academic and research profile and a good publication record.",
+  "areas": [
+   "Artificial intelligence",
+   "Generative AI",
+   "Large language models",
+   "Computer vision"
+  ],
+  "requirements": [],
+  "apply": {
+   "text": "Send your CV and a brief research profile to mobeen.rehman@uaeu.ac.ae",
+   "href": "mailto:mobeen.rehman@uaeu.ac.ae?subject=PhD%20fellowship%20application"
+  }
+ },
+ {
+  "id": "postdoc",
+  "title": "Postdoctoral research fellow in AI",
+  "summary": "Help build next-generation intelligent systems for visual understanding, reasoning, automated report generation and decision support, and publish in leading AI conferences and journals.",
+  "areas": [
+   "Vision-language models",
+   "Large language models",
+   "Open- and closed-source foundation models",
+   "Multimodal AI and deep learning",
+   "LLM and VLM fine-tuning (LoRA, QLoRA, RLHF)",
+   "Computer vision and generative AI",
+   "Transformers, reinforcement learning and optimisation",
+   "Explainable AI"
+  ],
+  "requirements": [
+   "PhD in computer science, computer engineering, data science, electrical engineering or a related field",
+   "Strong background in deep learning and AI",
+   "Experience with PyTorch or TensorFlow",
+   "Familiarity with transformers, LLMs, VLMs and multimodal learning"
+  ],
+  "apply": {
+   "text": "Apply on the UAEU careers site",
+   "href": "https://lnkd.in/dYTtCmkY"
+  }
+ }
+]
