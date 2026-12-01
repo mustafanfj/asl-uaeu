@@ -1,0 +1,253 @@
+[
+ {
+  "id": "vision-language",
+  "name": "Trustworthy vision-language and agentic AI",
+  "short": "Vision-language agents",
+  "summary": "Vision-language models and multi-agent reasoning that explain what they see, check each other and hold up in the field: from UAV weed scouting to crop disease diagnosis and wildfire alerts.",
+  "papers": [
+   {
+    "title": "A multi-agent vision-language debate framework for zero-shot crop disease diagnosis",
+    "venue": "Frontiers in Plant Science",
+    "date": "2026-08",
+    "pis": [
+     "Mobeen Ur Rehman",
+     "Farman Ullah"
+    ],
+    "doi": "10.3389/fpls.2026.1890016"
+   },
+   {
+    "title": "Vision-language models for zero-shot weed detection and visual reasoning in UAV-based precision agriculture",
+    "venue": "Frontiers in Plant Science",
+    "date": "2026-01",
+    "pis": [
+     "Mobeen Ur Rehman"
+    ],
+    "doi": "10.3389/fpls.2025.1735096"
+   },
+   {
+    "title": "A multimodal framework for UAV-assisted wildfire detection and contextual alert generation using vision-language models and LLM fusion",
+    "venue": "Scientific Reports",
+    "date": "2026-10",
+    "pis": [
+     "Mobeen Ur Rehman"
+    ]
+   },
+   {
+    "title": "Beyond labels: contrastive representation learning for scalable image-based plant disease diagnosis",
+    "venue": "SmartAgri&SuSY",
+    "date": "2025-12",
+    "pis": [
+     "Farman Ullah"
+    ]
+   }
+  ],
+  "image": "directions/vision-language.jpg"
+ },
+ {
+  "id": "marine",
+  "name": "Marine and environmental robotic vision",
+  "short": "Marine vision",
+  "summary": "Seeing clearly underwater: judging, enhancing and sharpening images that robots and divers capture, and turning them into measurements of reef health.",
+  "papers": [
+   {
+    "title": "A multiscale physics-informed framework for robust no-reference underwater image quality evaluation",
+    "venue": "Alexandria Engineering Journal",
+    "date": "2026-01",
+    "pis": [
+     "Mobeen Ur Rehman"
+    ]
+   },
+   {
+    "title": "DeepAquaEnhance: hierarchical multi-head attention and adaptive feature fusion for underwater image enhancement",
+    "venue": "Ecological Informatics",
+    "date": "2026-04",
+    "pis": [
+     "Mobeen Ur Rehman"
+    ]
+   },
+   {
+    "title": "A self-attention guided approach for advanced underwater image super-resolution with depth awareness",
+    "venue": "IEEE Open Journal of the Computer Society",
+    "date": "2025-10",
+    "pis": [
+     "Mobeen Ur Rehman"
+    ]
+   },
+   {
+    "title": "Coral-CRCA: a color-reference chart automation algorithm for coral bleaching visualization and severity assessment",
+    "venue": "Marine Pollution Bulletin",
+    "date": "2026-05",
+    "pis": [
+     "Mobeen Ur Rehman"
+    ]
+   }
+  ],
+  "image": "directions/marine.jpg"
+ },
+ {
+  "id": "driving",
+  "name": "Autonomous driving and intelligent transportation",
+  "short": "Autonomous driving",
+  "summary": "Perception, learning and control for vehicles and the roads they share: what a car sees, how traffic is timed, how transit is scheduled and how highways power themselves.",
+  "papers": [
+   {
+    "title": "An analytical framework to enhance autonomous vehicle perception for smart cities",
+    "venue": "arXiv",
+    "date": "2025-10",
+    "pis": [
+     "Hesham El-Sayed",
+     "Farman Ullah"
+    ],
+    "url": "https://arxiv.org/abs/2510.13230"
+   },
+   {
+    "title": "Efficient deep learning for driver-road interactions: the role of convolutional layer specificity in reducing data requirements",
+    "venue": "IEEE Transactions on Intelligent Transportation Systems",
+    "date": "2025-11",
+    "pis": [
+     "Farman Ullah"
+    ]
+   },
+   {
+    "title": "Parameterized-action based deep reinforcement learning for intelligent traffic signal control",
+    "venue": "Engineering Applications of Artificial Intelligence",
+    "date": "2025-11",
+    "pis": [
+     "Hesham El-Sayed"
+    ]
+   },
+   {
+    "title": "Transferable reinforcement learning for demand-responsive transit scheduling via offline pre-training and online fine-tuning",
+    "venue": "Transportation Research Part C",
+    "date": "2026-09",
+    "pis": [
+     "Hesham El-Sayed"
+    ]
+   },
+   {
+    "title": "Enhancing energy sustainability in intelligent highways: an optimization approach for high-entropy energy harvesting device layouts",
+    "venue": "CICTP 2025",
+    "date": "2025-10",
+    "pis": [
+     "Hesham El-Sayed"
+    ]
+   }
+  ],
+  "image": "directions/driving.jpg"
+ },
+ {
+  "id": "networks",
+  "name": "Aerial and connected networks for autonomy",
+  "short": "Connected autonomy",
+  "summary": "The links autonomous systems depend on: airborne relay nodes, mmWave coverage in dense cities and beyond-line-of-sight communication for missions that cannot drop out.",
+  "papers": [
+   {
+    "title": "Performance evaluation of non-terrestrial IAB nodes at varying altitudes in dense urban environments",
+    "venue": "IEEE Open Journal of Vehicular Technology",
+    "date": "2026-01",
+    "pis": [
+     "Hesham El-Sayed"
+    ]
+   },
+   {
+    "title": "Tilt-angle tuning in mmWave base stations and non-terrestrial IAB for mission-critical communications",
+    "venue": "IEEE Open Journal of the Communications Society",
+    "date": "2026-04",
+    "pis": [
+     "Hesham El-Sayed"
+    ]
+   },
+   {
+    "title": "Statistical path loss modeling of LoS-NLoS transitions for mmWave communications in urban environments",
+    "venue": "IEEE Access",
+    "date": "2026-10",
+    "pis": [
+     "Hesham El-Sayed"
+    ]
+   },
+   {
+    "title": "Intelligent systems for beyond-line-of-sight defense communication: technologies, case studies, and research frontiers",
+    "venue": "International Journal of Intelligent Systems",
+    "date": "2026",
+    "pis": [
+     "Farman Ullah"
+    ]
+   }
+  ],
+  "image": "directions/networks.jpg"
+ },
+ {
+  "id": "sensing",
+  "name": "Wireless sensing and human-aware edge AI",
+  "short": "Wireless sensing",
+  "summary": "Radio signals as a contactless sensor: software-defined radios and lightweight models that read emotion, gestures and behaviour, running at the edge where the people are.",
+  "papers": [
+   {
+    "title": "High-fidelity emotion recognition via SDR-based wireless sensing and deep learning",
+    "venue": "Cognitive Computation",
+    "date": "2025-11",
+    "pis": [
+     "Farman Ullah"
+    ]
+   },
+   {
+    "title": "Hybrid deep learning-SDR sensing framework for noninvasive human emotion recognition in harsh outdoor working environment",
+    "venue": "IEEE Access",
+    "date": "2025-11",
+    "pis": [
+     "Farman Ullah"
+    ]
+   },
+   {
+    "title": "Software-defined radio sensing for self-harming behavior detection using CWT transformation and deep learning",
+    "venue": "Knowledge-Based Systems",
+    "date": "2026-09",
+    "pis": [
+     "Farman Ullah",
+     "Mobeen Ur Rehman"
+    ]
+   },
+   {
+    "title": "Non-invasive assistive framework for sign language recognition using software-defined radio sensing and deep learning",
+    "venue": "Disability and Rehabilitation: Assistive Technology",
+    "date": "2026-05",
+    "pis": [
+     "Farman Ullah"
+    ]
+   },
+   {
+    "title": "ST-GCVA: hierarchical graph-based spatio-temporal reasoning for robust violence detection",
+    "venue": "Intelligent Systems with Applications",
+    "date": "2026-05",
+    "pis": [
+     "Farman Ullah"
+    ]
+   },
+   {
+    "title": "Edge-enabled electrical meter reading via deep learning-based object detection",
+    "venue": "Results in Engineering",
+    "date": "2026-06",
+    "pis": [
+     "Farman Ullah"
+    ]
+   },
+   {
+    "title": "IoT-enabled real-time EEG platform for early autism spectrum disorder diagnosis using deep learning",
+    "venue": "International Journal of Cognitive Computing in Engineering",
+    "date": "2026-09",
+    "pis": [
+     "Farman Ullah"
+    ]
+   },
+   {
+    "title": "AIoT for human emotion recognition: potentials, challenges, and healthcare applications",
+    "venue": "Computer Science Review",
+    "date": "2025-11",
+    "pis": [
+     "Farman Ullah"
+    ]
+   }
+  ],
+  "image": "directions/sensing.jpg"
+ }
+]

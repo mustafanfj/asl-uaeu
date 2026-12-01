@@ -1,0 +1,79 @@
+{
+ "pi": [
+  {
+   "name": "Dr. Mobeen Ur Rehman",
+   "role": "Principal Investigator and Lab Director",
+   "photo": "mobeen-ur-rehman.jpg",
+   "email": "mobeen.rehman@uaeu.ac.ae",
+   "scholar": "https://scholar.google.com/citations?user=fZkn9poAAAAJ"
+  }
+ ],
+ "faculty": [
+  {
+   "name": "Dr. Farman Ullah",
+   "role": "Faculty Investigator",
+   "photo": "farman-ullah.jpg",
+   "scholar": "https://scholar.google.com/citations?user=XiyerHIAAAAJ"
+  },
+  {
+   "name": "Prof. Hesham El-Sayed",
+   "role": "Faculty Investigator",
+   "photo": "hesham-el-sayed.jpg",
+   "scholar": "https://scholar.google.com/citations?user=TamyjUAAAAAJ"
+  },
+  {
+   "name": "Dr. Longyu Zhou",
+   "role": "Faculty Investigator",
+   "photo": "longyu-zhou.jpg"
+  }
+ ],
+ "postdocs": [
+  {
+   "name": "Dr. Wei Qian",
+   "role": "Postdoctoral Fellow",
+   "photo": "wei-qian.jpg"
+  },
+  {
+   "name": "Dr. Nasurudeen Ahamed Noor",
+   "role": "Postdoctoral Fellow",
+   "photo": "nasurudeen-ahamed-noor.jpg"
+  }
+ ],
+ "masters": [
+  {
+   "name": "Omar Abdellatif",
+   "role": "Master's Research Student"
+  },
+  {
+   "name": "Ohoud Khamis",
+   "role": "Master's Research Student"
+  }
+ ],
+ "students": [
+  {
+   "name": "Mustafa Al Juboori",
+   "role": "Research Student",
+   "photo": "mustafa-al-juboori.jpg"
+  },
+  {
+   "name": "Zayed Abdo Al Aghbari",
+   "role": "Research Student",
+   "photo": "zayed-al-aghbari.jpg"
+  },
+  {
+   "name": "Qusai Hourani",
+   "role": "Research Student",
+   "photo": "qusai-hourani.jpg"
+  },
+  {
+   "name": "Mohammed Alblooshi",
+   "role": "Research Student",
+   "photo": "mohammed-alblooshi.jpg"
+  },
+  {
+   "name": "Hamad Muadad Rashed Almazrouei",
+   "role": "Research Student",
+   "photo": "hamad-almazrouei.jpg"
+  }
+ ]
+}
