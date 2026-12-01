@@ -107,7 +107,7 @@ def news_grid(items, r='{r}'):
     for i, n in enumerate(items):
         if n['images']:
             src, alt = n['images'][0]
-            media = f'<div class="ph"><img src="{r}assets/img/{src}" alt="{e(alt)}" loading="lazy" width="1200" height="900"></div>'
+            media = f'<div class="ph{" logo" if n.get("logo") else ""}"><img src="{r}assets/img/{src}" alt="{e(alt)}" loading="lazy" width="1200" height="900"></div>'
         else:
             media = f'<div class="ph soon"><span>{"Coming up" if n.get("upcoming") else ""}</span><b>{e(ndate(n))}</b></div>'
         lis.append(f'<li data-r style="--i:{i}">{media}<h3>{e(n["title"])}</h3><time datetime="{n["date"]}">{e(ndate(n))}</time><p>{e(n["text"])}</p></li>')
@@ -120,7 +120,7 @@ def board(r='{r}'):
 
 # ---------- home
 rows = ''.join(f'''<li class="row" data-r style="--i:{i}"><a href="{{r}}research/{t["id"]}.html">
-  <div><h3>{e(t["short"])}</h3><span class="n">{len(t["papers"])} papers</span></div><p>{e(t["summary"])}</p>{thumb(t)}</a></li>''' for i, t in enumerate(tracks))
+  <div><h3>{e(t["short"])}</h3><span class="n">Explore recent papers</span></div><p>{e(t["summary"])}</p>{thumb(t)}</a></li>''' for i, t in enumerate(tracks))
 home = f'''
 <section class="hero"><div class="wrap">
   <div class="copy">
@@ -161,8 +161,8 @@ page('index.html', 'Autonomous Systems Lab · UAE University',
 # ---------- research overview
 splits = ''.join(f'''<article class="split{'' if has_img(t) else ' solo'}">{f'<figure data-r>{thumb(t, "ph", 1600)}</figure>' if has_img(t) else ''}
   <div><h2 data-r>{e(t["short"])}</h2><p class="full" data-r style="--i:1">{e(t["name"])}</p><p data-r style="--i:2">{e(t["summary"])}</p>
-  <p class="meta">{len(t["papers"])} papers since September 2025 · {e(", ".join(sorted({x for p in t["papers"] for x in p["pis"]})))}</p>
-  <a class="more" href="{{r}}research/{t["id"]}.html">Read more and see the papers</a></div></article>''' for t in tracks)
+  <p class="meta">Led by {e(", ".join(sorted({x for p in t["papers"] for x in p["pis"]})))}</p>
+  <a class="more" href="{{r}}research/{t["id"]}.html">Explore recent papers</a></div></article>''' for t in tracks)
 research = f'''<section class="phead"><div class="wrap"><h1 data-r>Research</h1>
   <p class="lead" data-r style="--i:1">Five directions, from what an autonomous system sees to how it stays connected and how it reads the people around it.</p></div></section>
 <section class="sec" style="padding-top:0"><div class="wrap"><div class="splits">{splits}</div></div></section>'''
@@ -179,10 +179,10 @@ for i, t in enumerate(tracks):
 <section class="dir-hero"><div class="wrap{'' if has_img(t) else ' solo'}">
   {f'<figure data-r>{thumb(t, "ph", 1600)}</figure>' if has_img(t) else ''}
   <div><p class="lead" data-r style="--i:1">{e(t["summary"])}</p>
-  <dl class="facts" data-r style="--i:2"><div><dt>Led by</dt><dd>{e(", ".join(pis))}</dd></div><div><dt>Papers since September 2025</dt><dd>{len(ps)}</dd></div></dl></div>
+  <dl class="facts" data-r style="--i:2"><div><dt>Led by</dt><dd>{e(", ".join(pis))}</dd></div></dl></div>
 </div></section>
 <section class="sec" aria-labelledby="pp-h"><div class="wrap">
-  <div class="sec-head"><h2 id="pp-h" data-r>Papers</h2><a class="more" href="{{r}}publications.html#{t["id"]}">Open in publications</a></div>
+  <div class="sec-head"><h2 id="pp-h" data-r>Recent papers</h2><a class="more" href="{{r}}publications.html#{t["id"]}">Open in publications</a></div>
   {papers_html(ps)}
   <nav class="pager" aria-label="Other directions"><a href="{prev["id"]}.html"><span>Previous direction</span><b>{e(prev["short"])}</b></a><a href="{nxt["id"]}.html"><span>Next direction</span><b>{e(nxt["short"])}</b></a></nav>
 </div></section>'''
@@ -224,29 +224,41 @@ page('publications.html', 'Publications · Autonomous Systems Lab', 'Publication
 
 # ---------- news
 def news_media(n):
-    if not n['images']:
-        return f'<div class="ph soon"><span>Coming up</span><b>{e(ndate(n))}</b></div>'
+    cls = 'ph' + (' logo' if n.get('logo') else '') + (' duo' if len(n['images']) > 1 else '')
     imgs = ''.join(f'<img src="{{r}}assets/img/{s}" alt="{e(a)}" loading="lazy" width="1200" height="900">' for s, a in n['images'])
-    return f'<div class="ph{" duo" if len(n["images"]) > 1 else ""}">{imgs}</div>'
-nl = ''.join(f'''<li><div data-r>{news_media(n)}</div><div><h2 data-r>{e(n["title"])}</h2><time data-r style="--i:1" datetime="{n["date"]}">{e(ndate(n))}</time><p data-r style="--i:2">{e(n["text"])}</p></div></li>''' for n in news)
+    return f'<div class="{cls}">{imgs}</div>'
+def stamp(n):
+    y = n['date'][:4]
+    rest = n.get('when', when(n['date'])).replace(' ' + y, '')
+    return f'<div class="stamp"><b>{y}</b><span>{e(rest)}</span>{"<em>Coming up</em>" if n.get("upcoming") else ""}</div>'
+nl = ''.join(f'''<li>{stamp(n)}<div class="entry"><div data-r>{news_media(n)}</div><div><h2 data-r>{e(n["title"])}</h2><p data-r style="--i:1">{e(n["text"])}</p></div></div></li>''' for n in news)
 nws = f'''<section class="phead"><div class="wrap"><h1 data-r>News</h1>
   <p class="lead" data-r style="--i:1">Funding, exhibitions, patents and milestones from the lab.</p></div></section>
-<section class="sec" style="padding-top:0"><div class="wrap"><ul class="news-list">{nl}</ul></div></section>'''
+<section class="sec" style="padding-top:0"><div class="wrap"><ol class="timeline">{nl}</ol></div></section>'''
 page('news.html', 'News · Autonomous Systems Lab', 'News from the Autonomous Systems Lab, UAE University.', nws, 'news.html')
 
 
 # ---------- open positions
-def plist(xs): return '<ul class="dots">' + ''.join(f'<li>{e(x)}</li>' for x in xs) + '</ul>' if xs else ''
-pl = ''.join(f'''<article class="job" id="{p["id"]}">
-  <div><h2 data-r>{e(p["title"])}</h2><p class="lead" data-r style="--i:1">{e(p["summary"])}</p>
-  <a class="btn" href="{e(p["apply"]["href"])}">{e(p["apply"]["text"])}</a></div>
-  <div data-r style="--i:2"><h3>Research areas</h3>{plist(p["areas"])}{f'<h3>Requirements</h3>{plist(p["requirements"])}' if p["requirements"] else ''}</div>
-</article>''' for p in positions)
+def plist(xs, c='dots'): return f'<ul class="{c}">' + ''.join(f'<li>{e(x)}</li>' for x in xs) + '</ul>' if xs else ''
+idx = ''.join(f'''<li data-r style="--i:{i}"><a href="#{p["id"]}"><b>{e(p["title"])}</b><span>{e(p["type"])}</span><span>{e(p["place"])}</span></a></li>''' for i, p in enumerate(positions))
+idx += f'''<li data-r style="--i:{len(positions)}"><a href="{{r}}contact.html"><b>Students and visiting researchers</b><span>Open call</span><span>Write to {e(PI["name"])}</span></a></li>'''
+roles = ''.join(f'''<section class="role{" dark" if i % 2 else ""}" id="{p["id"]}" aria-labelledby="role-{p["id"]}"><div class="wrap">
+  <div class="side"><h2 id="role-{p["id"]}" data-r>{e(p["title"])}</h2>
+    <dl class="meta" data-r style="--i:1"><div><dt>Position</dt><dd>{e(p["type"])}</dd></div><div><dt>Where</dt><dd>{e(p["place"])}</dd></div><div><dt>Contact</dt><dd><a href="mailto:{CONTACT}">{e(PI["name"])}</a></dd></div></dl>
+    <a class="btn" data-r style="--i:2" href="{e(p["apply"]["href"])}">{"Apply now" if p["apply"]["href"].startswith("http") else "Email your application"}</a></div>
+  <div class="body">
+    <p class="lead" data-r>{e(p["summary"])}</p>
+    <h3 data-r>Research areas</h3>{plist(p["areas"], "dots two")}
+    {f'<h3 data-r>Requirements</h3>{plist(p["requirements"])}' if p["requirements"] else ''}
+    <h3 data-r>How to apply</h3><p data-r>{e(p["how"])} {f'<a href="mailto:{CONTACT}">{CONTACT}</a>' if not p["apply"]["href"].startswith("http") else ''}</p>
+  </div>
+</div></section>''' for i, p in enumerate(positions))
 jobs = f'''<section class="phead"><div class="wrap"><h1 data-r>Open positions</h1>
-  <p class="lead" data-r style="--i:1">Join the lab at the College of Computing and AI, UAE University, in Al Ain.</p></div></section>
-<section class="sec" style="padding-top:0"><div class="wrap"><div class="jobs">{pl}</div>
-  <div class="ask" data-r><h2>Students and visiting researchers</h2><p>Undergraduate and master's students, and researchers who want to visit, can write to {e(PI["name"])} with their CV and interests.</p><a class="btn ghost" href="{{r}}contact.html">Get in touch</a></div>
-</div></section>'''
+  <p class="lead" data-r style="--i:1">Research roles at the College of Computing and AI, UAE University, in vision-language models, autonomous systems and AI.</p></div></section>
+<section class="sec" style="padding-top:0" aria-label="All roles"><div class="wrap"><ul class="roles">{idx}</ul>
+  <figure class="life" data-r><div class="duo2"><img src="{{r}}assets/img/r2c-seed-fund.jpg" alt="Lab members receiving the R2C seed fund at UAEU-SIP Venture Day" loading="lazy" width="1800" height="1350"><img src="{{r}}assets/img/mie-chancellor-visit.jpg" alt="Lab members presenting Agri-Sensei to UAE University leadership at Make it in the Emirates" loading="lazy" width="909" height="616"></div>
+  <figcaption class="cap">The lab at UAEU-SIP Venture Day and at Make it in the Emirates.</figcaption></figure></div></section>
+{roles}'''
 page('positions.html', 'Open positions · Autonomous Systems Lab', 'PhD and postdoctoral positions at the Autonomous Systems Lab, UAE University.', jobs, 'positions.html')
 
 # ---------- contact

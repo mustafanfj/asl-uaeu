@@ -7,6 +7,18 @@ document.documentElement.classList.remove('no-js');
   const sweep = () => els.forEach(el => { if (!el.classList.contains('in') && el.getBoundingClientRect().top < innerHeight) el.classList.add('in'); });
   addEventListener('scroll', sweep, { passive: true });
 
+  // news timeline: the route fills as you read down, and each date's waypoint fills when you reach it
+  const tl = document.querySelector('.timeline');
+  if (tl) {
+    const items = [...tl.children];
+    const tick = () => {
+      const r = tl.getBoundingClientRect(), mark = innerHeight * 0.45;
+      tl.style.setProperty('--p', Math.min(1, Math.max(0, (mark - r.top) / r.height)).toFixed(4));
+      items.forEach(li => li.classList.toggle('on', li.getBoundingClientRect().top < mark));
+    };
+    addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); tick();
+  }
+
   // mobile menu: close on outside click or Escape
   const menu = document.querySelector('.menu');
   if (menu) {

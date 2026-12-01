@@ -3,9 +3,15 @@
   "date": "2026-12-07",
   "when": "7–11 December 2026",
   "title": "Two lab systems at GITEX Global",
-  "text": "The lab will show two of its systems at GITEX Global in Dubai: CropSage AI for crop health and CoralSense AI for coral reef monitoring.",
-  "images": [],
-  "upcoming": true
+  "text": "The lab will show two of its systems at GITEX Global 2026 in Dubai: CropSage AI for crop health and CoralSense AI for coral reef monitoring. The expo runs 8–11 December at Expo City Dubai.",
+  "images": [
+   [
+    "gitex-global-2026.png",
+    "GITEX Global 2026: summit on 7 December at Dubai World Trade Centre, expo on 8–11 December at Expo City Dubai"
+   ]
+  ],
+  "upcoming": true,
+  "logo": true
  },
  {
   "date": "2026-11-16",

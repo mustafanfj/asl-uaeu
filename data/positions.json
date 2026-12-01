@@ -13,11 +13,14 @@
   "apply": {
    "text": "Send your CV and a brief research profile to mobeen.rehman@uaeu.ac.ae",
    "href": "mailto:mobeen.rehman@uaeu.ac.ae?subject=PhD%20fellowship%20application"
-  }
+  },
+  "type": "PhD",
+  "place": "UAE University, Al Ain",
+  "how": "Send your CV and a brief research profile to Dr. Mobeen Ur Rehman."
  },
  {
   "id": "postdoc",
-  "title": "Postdoctoral research fellow in AI",
+  "title": "Postdoctoral fellow in AI",
   "summary": "Help build next-generation intelligent systems for visual understanding, reasoning, automated report generation and decision support, and publish in leading AI conferences and journals.",
   "areas": [
    "Vision-language models",
@@ -38,6 +41,9 @@
   "apply": {
    "text": "Apply on the UAEU careers site",
    "href": "https://lnkd.in/dYTtCmkY"
-  }
+  },
+  "type": "Postdoctoral",
+  "place": "UAE University, Al Ain",
+  "how": "Apply through the UAE University careers site. Questions can go to Dr. Mobeen Ur Rehman."
  }
 ]
