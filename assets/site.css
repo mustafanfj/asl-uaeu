@@ -309,3 +309,9 @@ p{text-wrap:pretty}
 .cta .btn{background:var(--mint);color:var(--field)}
 .nav a[aria-current="page"]{background:var(--surface);color:var(--brand)}
 @media (max-width:900px){.split.solo>div{grid-template-columns:1fr}.split.solo>div>*{grid-column:1!important;grid-row:auto!important}.row a{grid-template-columns:1fr 24px}.row a p{grid-column:1}.row a::after{grid-row:1;grid-column:2}}
+.row a:has(.thumb){grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 220px}
+.row a:has(.thumb)::after{display:none}
+.row .thumb{border-radius:0 28px 0 0}
+.split figure .ph img,.dir-hero .ph img{transition:transform .8s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.split figure:hover .ph img{transform:scale(1.03)}}
+@media (max-width:900px){.row a:has(.thumb){grid-template-columns:1fr 96px}.row a:has(.thumb) p{grid-column:1/-1;grid-row:2}.row a:has(.thumb) .thumb{grid-row:1;grid-column:2}}

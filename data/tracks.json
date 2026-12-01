@@ -2,7 +2,7 @@
  {
   "id": "vision-language",
   "name": "Trustworthy vision-language and agentic AI",
-  "short": "Vision-language agents",
+  "short": "Vision‑language agents",
   "summary": "Vision-language models and multi-agent reasoning that explain what they see, check each other and hold up in the field: from UAV weed scouting to crop disease diagnosis and wildfire alerts.",
   "papers": [
    {
@@ -41,7 +41,8 @@
     ]
    }
   ],
-  "image": "directions/vision-language.jpg"
+  "image": "directions/vision-language.jpg",
+  "alt": "A drone flying low over rows of crops at sunrise"
  },
  {
   "id": "marine",
@@ -82,7 +83,8 @@
     ]
    }
   ],
-  "image": "directions/marine.jpg"
+  "image": "directions/marine.jpg",
+  "alt": "An underwater robot with lights and a camera gliding above a coral reef"
  },
  {
   "id": "driving",
@@ -133,7 +135,8 @@
     ]
    }
   ],
-  "image": "directions/driving.jpg"
+  "image": "directions/driving.jpg",
+  "alt": "The lidar and camera pod on the roof of an autonomous car at dusk"
  },
  {
   "id": "networks",
@@ -174,7 +177,8 @@
     ]
    }
   ],
-  "image": "directions/networks.jpg"
+  "image": "directions/networks.jpg",
+  "alt": "A relay drone with antennas flying above a city skyline at blue hour"
  },
  {
   "id": "sensing",
@@ -248,6 +252,7 @@
     ]
    }
   ],
-  "image": "directions/sensing.jpg"
+  "image": "directions/sensing.jpg",
+  "alt": "A software-defined radio board with two antennas"
  }
 ]

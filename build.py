@@ -82,7 +82,7 @@ def page(path, title, desc, body, active, cta=True):
 def has_img(t): return (ROOT / 'assets/img' / t['image']).exists()
 def thumb(t, cls='thumb', w=800):
     if not has_img(t): return ''
-    return f'<div class="{cls}"><img src="{{r}}assets/img/{t["image"]}" alt="{e(t["short"])}" loading="lazy" width="{w}" height="{int(w*0.66)}"></div>'
+    return f'<div class="{cls}"><img src="{{r}}assets/img/{t["image"]}" alt="{e(t["alt"])}" loading="lazy" width="1586" height="992"></div>'
 ROUTE = '''<svg class="route" viewBox="-14 15 416 235" aria-hidden="true"><path class="r-line" pathLength="1" d="M22 214 L68.09 42 L114.18 214 L193 214 A43 43 0 0 0 193 128 A43 43 0 0 1 193 42 L280 42 L280 214 L346 214"/><circle class="r-start" cx="22" cy="214" r="15.5"/><circle class="r-goal" cx="366" cy="214" r="22"/></svg>'''
 
 def papers_html(ps, show_track=False):
@@ -153,8 +153,8 @@ page('index.html', 'Autonomous Systems Lab · UAE University',
      'The Autonomous Systems Lab at the College of Computing and AI, UAE University, advances intelligent, safe and adaptive autonomous systems.', home, 'index.html')
 
 # ---------- research overview
-splits = ''.join(f'''<article class="split{'' if has_img(t) else ' solo'}" data-r>{f'<figure>{thumb(t, "ph", 1600)}</figure>' if has_img(t) else ''}
-  <div><h2>{e(t["short"])}</h2><p class="full">{e(t["name"])}</p><p>{e(t["summary"])}</p>
+splits = ''.join(f'''<article class="split{'' if has_img(t) else ' solo'}">{f'<figure data-r>{thumb(t, "ph", 1600)}</figure>' if has_img(t) else ''}
+  <div><h2 data-r>{e(t["short"])}</h2><p class="full" data-r style="--i:1">{e(t["name"])}</p><p data-r style="--i:2">{e(t["summary"])}</p>
   <p class="meta">{len(t["papers"])} papers since September 2025 · {e(", ".join(sorted({x for p in t["papers"] for x in p["pis"]})))}</p>
   <a class="more" href="{{r}}research/{t["id"]}.html">Read more and see the papers</a></div></article>''' for t in tracks)
 research = f'''<section class="phead"><div class="wrap"><h1 data-r>Research</h1>
