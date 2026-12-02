@@ -120,7 +120,7 @@ def board(r='{r}'):
 
 # ---------- home
 rows = ''.join(f'''<li class="row" data-r style="--i:{i}"><a href="{{r}}research/{t["id"]}.html">
-  <div><h3>{e(t["short"])}</h3><span class="n">Explore recent papers</span></div><p>{e(t["summary"])}</p>{thumb(t)}</a></li>''' for i, t in enumerate(tracks))
+  <div><span class="num">{i+1:02d}</span><h3>{e(t["short"])}</h3><span class="n">Explore recent papers</span></div><p>{e(t["summary"])}</p>{thumb(t)}</a></li>''' for i, t in enumerate(tracks))
 home = f'''
 <section class="hero"><div class="wrap">
   <div class="copy">
@@ -160,7 +160,7 @@ page('index.html', 'Autonomous Systems Lab · UAE University',
 
 # ---------- research overview
 splits = ''.join(f'''<article class="split{'' if has_img(t) else ' solo'}">{f'<figure data-r>{thumb(t, "ph", 1600)}</figure>' if has_img(t) else ''}
-  <div><h2 data-r>{e(t["short"])}</h2><p class="full" data-r style="--i:1">{e(t["name"])}</p><p data-r style="--i:2">{e(t["summary"])}</p>
+  <div><span class="num" data-r>{tracks.index(t)+1:02d}</span><h2 data-r>{e(t["short"])}</h2><p class="full" data-r style="--i:1">{e(t["name"])}</p><p data-r style="--i:2">{e(t["summary"])}</p>
   <p class="meta">Led by {e(", ".join(sorted({x for p in t["papers"] for x in p["pis"]})))}</p>
   <a class="more" href="{{r}}research/{t["id"]}.html">Explore recent papers</a></div></article>''' for t in tracks)
 research = f'''<section class="phead"><div class="wrap"><h1 data-r>Research</h1>
@@ -173,8 +173,9 @@ for i, t in enumerate(tracks):
     prev, nxt = tracks[i - 1], tracks[(i + 1) % len(tracks)]
     ps = sorted(t['papers'], key=lambda p: p['date'], reverse=True)
     pis = sorted({x for p in ps for x in p['pis']})
-    body = f'''<section class="phead"><div class="wrap">
-  <h1 data-r>{e(t["short"])}</h1>
+    body = f'''<section class="phead"><div class="wrap"><div>
+  <span class="num" data-r>Direction {i+1:02d}</span>
+  <h1 data-r>{e(t["short"])}</h1></div>
   <p class="lead" data-r style="--i:1">{e(t["name"])}</p></div></section>
 <section class="dir-hero"><div class="wrap{'' if has_img(t) else ' solo'}">
   {f'<figure data-r>{thumb(t, "ph", 1600)}</figure>' if has_img(t) else ''}
@@ -184,16 +185,25 @@ for i, t in enumerate(tracks):
 <section class="sec" aria-labelledby="pp-h"><div class="wrap">
   <div class="sec-head"><h2 id="pp-h" data-r>Recent papers</h2><a class="more" href="{{r}}publications.html#{t["id"]}">Open in publications</a></div>
   {papers_html(ps)}
-  <nav class="pager" aria-label="Other directions"><a href="{prev["id"]}.html"><span>Previous direction</span><b>{e(prev["short"])}</b></a><a href="{nxt["id"]}.html"><span>Next direction</span><b>{e(nxt["short"])}</b></a></nav>
+  <nav class="pager" aria-label="Other directions"><a href="{prev["id"]}.html"><span>Previous direction · {tracks.index(prev)+1:02d}</span><b>{e(prev["short"])}</b></a><a href="{nxt["id"]}.html"><span>Next direction · {tracks.index(nxt)+1:02d}</span><b>{e(nxt["short"])}</b></a></nav>
 </div></section>'''
     page(f'research/{t["id"]}.html', f'{t["short"]} · Autonomous Systems Lab', t['summary'], body, 'research.html')
 
 # ---------- people
+ICON = {
+ 'email': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h18v11H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m3.5 7 8.5 6.5L20.5 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+ 'scholar': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1.5 9 12 15l10.5-6z" fill="currentColor"/><path d="M5.5 11.6v4.2c0 1.6 2.9 3.2 6.5 3.2s6.5-1.6 6.5-3.2v-4.2L12 15.3z" fill="currentColor"/></svg>',
+ 'linkedin': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="3.5" fill="currentColor"/><rect x="6.2" y="10" width="2.6" height="7.8" fill="var(--icon-bg)"/><circle cx="7.5" cy="7" r="1.6" fill="var(--icon-bg)"/><path d="M10.8 10h2.5v1.2c.5-.8 1.4-1.4 2.7-1.4 2 0 3 1.2 3 3.6v4.4h-2.6v-4c0-1.2-.4-1.8-1.4-1.8s-1.6.7-1.6 1.9v3.9h-2.6z" fill="var(--icon-bg)"/></svg>'}
+def links(p):
+    out = []
+    if p.get('email'): out.append(f'<a class="ic" href="mailto:{p["email"]}" aria-label="Email {e(p["name"])}" title="{p["email"]}">{ICON["email"]}</a>')
+    if p.get('scholar'): out.append(f'<a class="ic" href="{p["scholar"]}" aria-label="{e(p["name"])} on Google Scholar" title="Google Scholar">{ICON["scholar"]}</a>')
+    if p.get('linkedin'): out.append(f'<a class="ic" href="{p["linkedin"]}" aria-label="{e(p["name"])} on LinkedIn" title="LinkedIn">{ICON["linkedin"]}</a>')
+    return f'<div class="icons">{"".join(out)}</div>' if out else ''
 def card(p, i, r='{r}'):
     face = (f'<div class="face"><img src="{r}assets/team/{p["photo"]}" alt="{e(p["name"])}" width="400" height="400" loading="lazy"></div>'
             if p.get('photo') else '<div class="face empty" aria-hidden="true"></div>')
-    lk = f'<a href="{p["scholar"]}">Google Scholar</a>' if p.get('scholar') else ''
-    return f'<li class="person" data-r style="--i:{i}">{face}<b>{e(p["name"])}</b><span>{e(p["role"])}</span>{lk}</li>'
+    return f'<li class="person" data-r style="--i:{i}">{face}<b>{e(p["name"])}</b><span>{e(p["role"])}</span>{links(p)}</li>'
 pi_links = f'<a class="btn" href="mailto:{PI["email"]}">{PI["email"]}</a>' + (f'<a class="btn ghost" href="{PI["scholar"]}">Google Scholar</a>' if PI.get('scholar') else '')
 def grp(i, n, ps, c=''):
     return f'<div><h2 id="g{i}" data-r>{n}</h2><ul class="people{c}">{"".join(card(p, j) for j, p in enumerate(ps))}</ul></div>'
@@ -204,7 +214,7 @@ ppl = f'''<section class="phead"><div class="wrap"><h1 data-r>People</h1>
   <p class="lead" data-r style="--i:1">Faculty, postdoctoral fellows and students of the College of Computing and AI, working with partners in six countries.</p></div></section>
 <section class="group" aria-labelledby="g-pi"><div class="wrap"><h2 id="g-pi" data-r>Principal investigator</h2>
   <div class="pi" data-r><div class="face"><img src="{{r}}assets/team/{PI["photo"]}" alt="{e(PI["name"])}" width="400" height="400"></div>
-  <div><h3>{e(PI["name"])}</h3><p class="role">{e(PI["role"])}</p><div class="links">{pi_links}</div></div></div></div></section>
+  <div><h3>{e(PI["name"])}</h3><p class="pi-role">{e(PI["role"])}</p>{links(PI)}</div></div></div></section>
 {gl}'''
 page('people.html', 'People · Autonomous Systems Lab', 'Faculty, postdoctoral fellows and students of the Autonomous Systems Lab, UAE University.', ppl, 'people.html')
 
@@ -255,9 +265,7 @@ roles = ''.join(f'''<section class="role{" dark" if i % 2 else ""}" id="{p["id"]
 </div></section>''' for i, p in enumerate(positions))
 jobs = f'''<section class="phead"><div class="wrap"><h1 data-r>Open positions</h1>
   <p class="lead" data-r style="--i:1">Research roles at the College of Computing and AI, UAE University, in vision-language models, autonomous systems and AI.</p></div></section>
-<section class="sec" style="padding-top:0" aria-label="All roles"><div class="wrap"><ul class="roles">{idx}</ul>
-  <figure class="life" data-r><div class="duo2"><img src="{{r}}assets/img/r2c-seed-fund.jpg" alt="Lab members receiving the R2C seed fund at UAEU-SIP Venture Day" loading="lazy" width="1800" height="1350"><img src="{{r}}assets/img/mie-chancellor-visit.jpg" alt="Lab members presenting Agri-Sensei to UAE University leadership at Make it in the Emirates" loading="lazy" width="909" height="616"></div>
-  <figcaption class="cap">The lab at UAEU-SIP Venture Day and at Make it in the Emirates.</figcaption></figure></div></section>
+<section class="sec" style="padding-top:0" aria-label="All roles"><div class="wrap"><ul class="roles">{idx}</ul></div></section>
 {roles}'''
 page('positions.html', 'Open positions · Autonomous Systems Lab', 'PhD and postdoctoral positions at the Autonomous Systems Lab, UAE University.', jobs, 'positions.html')
 

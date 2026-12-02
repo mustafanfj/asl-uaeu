@@ -5,7 +5,8 @@
    "role": "Principal Investigator and Lab Director",
    "photo": "mobeen-ur-rehman.jpg",
    "email": "mobeen.rehman@uaeu.ac.ae",
-   "scholar": "https://scholar.google.com/citations?user=fZkn9poAAAAJ"
+   "scholar": "https://scholar.google.com/citations?user=fZkn9poAAAAJ",
+   "linkedin": "https://www.linkedin.com/in/mobeen-ur-rehman-b63635149"
   }
  ],
  "faculty": [
@@ -13,18 +14,25 @@
    "name": "Dr. Farman Ullah",
    "role": "Faculty Investigator",
    "photo": "farman-ullah.jpg",
-   "scholar": "https://scholar.google.com/citations?user=XiyerHIAAAAJ"
+   "scholar": "https://scholar.google.com/citations?user=XiyerHIAAAAJ",
+   "linkedin": "https://www.linkedin.com/in/farman-ullah-2a643233a",
+   "email": "farman@uaeu.ac.ae"
   },
   {
    "name": "Prof. Hesham El-Sayed",
    "role": "Faculty Investigator",
    "photo": "hesham-el-sayed.jpg",
-   "scholar": "https://scholar.google.com/citations?user=TamyjUAAAAAJ"
+   "scholar": "https://scholar.google.com/citations?user=TamyjUAAAAAJ",
+   "linkedin": "https://www.linkedin.com/in/hesham-el-sayed-b165541",
+   "email": "helsayed@uaeu.ac.ae"
   },
   {
    "name": "Dr. Longyu Zhou",
    "role": "Faculty Investigator",
-   "photo": "longyu-zhou.jpg"
+   "photo": "longyu-zhou.jpg",
+   "scholar": "https://scholar.google.com/citations?user=Mj6-DqQAAAAJ",
+   "linkedin": "https://www.linkedin.com/in/longyu-jayden-zhou-054a6a247",
+   "email": "l.zhou@uaeu.ac.ae"
   }
  ],
  "postdocs": [
@@ -53,7 +61,10 @@
   {
    "name": "Mustafa Al Juboori",
    "role": "Research Student",
-   "photo": "mustafa-al-juboori.jpg"
+   "photo": "mustafa-al-juboori.jpg",
+   "scholar": "https://scholar.google.com/citations?user=BswRTRYAAAAJ",
+   "linkedin": "https://www.linkedin.com/in/mustafa-al-juboori-657ba52a4",
+   "email": "700044051@uaeu.ac.ae"
   },
   {
    "name": "Zayed Abdo Al Aghbari",

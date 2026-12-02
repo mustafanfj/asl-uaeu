@@ -152,7 +152,7 @@ p{text-wrap:pretty}
 .pi .face{border-radius:50%;overflow:hidden;aspect-ratio:1;background:var(--field-2)}
 .pi .face img{width:100%;height:100%;object-fit:cover}
 .pi h3{font-size:var(--head);letter-spacing:-.04em;line-height:.95}
-.pi .role{margin-top:12px;font-size:var(--lead);color:var(--pale)}
+.pi .pi-role{margin-top:12px;font-size:var(--lead);color:var(--pale)}
 .pi .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .pi .btn{background:var(--bg);color:var(--ink)}
 .pi .btn.ghost{background:var(--field-2);color:var(--field-ink)}
@@ -404,3 +404,21 @@ p{text-wrap:pretty}
 .stamp::after{z-index:1;transition:background-color .3s ease}
 @media (max-width:900px){.timeline::after{left:9px}}
 @media (prefers-reduced-motion:reduce){.timeline::after{transform:none}}
+/* direction numbers */
+.num{display:block;font-weight:700;font-variant-numeric:tabular-nums;color:var(--brand);letter-spacing:-.02em}
+.row .num{font-size:var(--body);margin-bottom:6px}
+.split .num{font-size:clamp(2.5rem,1.6rem + 2.6vw,4.5rem);line-height:.9;letter-spacing:-.05em;margin-bottom:12px}
+.phead .num{font-size:var(--lead);margin-bottom:14px}
+/* profile icons */
+.icons{display:flex;gap:8px;margin-top:12px}
+.ic{--icon-bg:var(--surface);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--surface);color:var(--brand);transition:background-color .2s ease,color .2s ease,transform 160ms var(--ease-out)}
+.ic svg{width:20px;height:20px}
+.ic:active{transform:scale(.94)}
+@media (hover:hover) and (pointer:fine){.ic:hover{--icon-bg:var(--brand);background:var(--brand);color:var(--field-ink)}}
+.person .icons a{margin-top:0}
+.pi .icons{margin-top:28px;gap:10px}
+.pi .ic{--icon-bg:var(--field-2);width:52px;height:52px;background:var(--field-2);color:var(--mint)}
+.pi .ic svg{width:22px;height:22px}
+@media (hover:hover) and (pointer:fine){.pi .ic:hover{--icon-bg:var(--mint);background:var(--mint);color:var(--field)}}
+.person .icons .ic{display:grid;margin-top:0;font-size:inherit}
+.pi>div:last-child{display:flex;flex-direction:column;justify-content:center}
