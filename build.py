@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds the Autonomous Systems Lab website from data/*.json.
 Edit the JSON files, then run:  python3 build.py   (Python 3, no packages needed)."""
-import json, html, urllib.parse, datetime, pathlib
+import json, html, urllib.parse, datetime, pathlib, hashlib
 
 ROOT = pathlib.Path(__file__).parent
 D = lambda n: json.loads((ROOT / 'data' / n).read_text())
@@ -9,6 +9,7 @@ tracks, people, news, partners, positions = D('tracks.json'), D('people.json'), 
 news.sort(key=lambda n: n['date'], reverse=True)
 PI = people['pi'][0]
 CONTACT = PI['email']
+VER = hashlib.md5((ROOT/'assets/site.css').read_bytes()+(ROOT/'assets/site.js').read_bytes()).hexdigest()[:8]
 e = html.escape
 MON = 'January February March April May June July August September October November December'.split()
 
@@ -49,7 +50,7 @@ def page(path, title, desc, body, active, cta=True):
 <link rel="manifest" href="{r}assets/brand/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{r}assets/site.css">
+<link rel="stylesheet" href="{r}assets/site.css?v={VER}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -73,7 +74,7 @@ def page(path, title, desc, body, active, cta=True):
   <p class="credits">{CREDITS.replace('href="', 'href="')}</p>
   <div class="last"><span>© {datetime.date.today().year} Autonomous Systems Lab, UAE University</span><a href="#main">Back to top</a></div>
 </div></footer>
-<script src="{r}assets/site.js"></script>
+<script src="{r}assets/site.js?v={VER}"></script>
 </body>
 </html>'''
     f = ROOT / path
@@ -191,9 +192,9 @@ for i, t in enumerate(tracks):
 
 # ---------- people
 ICON = {
- 'email': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h18v11H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m3.5 7 8.5 6.5L20.5 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
- 'scholar': '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1.5 9 12 15l10.5-6z" fill="currentColor"/><path d="M5.5 11.6v4.2c0 1.6 2.9 3.2 6.5 3.2s6.5-1.6 6.5-3.2v-4.2L12 15.3z" fill="currentColor"/></svg>',
- 'linkedin': '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="3.5" fill="currentColor"/><rect x="6.2" y="10" width="2.6" height="7.8" fill="var(--icon-bg)"/><circle cx="7.5" cy="7" r="1.6" fill="var(--icon-bg)"/><path d="M10.8 10h2.5v1.2c.5-.8 1.4-1.4 2.7-1.4 2 0 3 1.2 3 3.6v4.4h-2.6v-4c0-1.2-.4-1.8-1.4-1.8s-1.6.7-1.6 1.9v3.9h-2.6z" fill="var(--icon-bg)"/></svg>'}
+ 'email': '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6.5h18v11H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m3.5 7 8.5 6.5L20.5 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+ 'scholar': '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3 1.5 9 12 15l10.5-6z" fill="currentColor"/><path d="M5.5 11.6v4.2c0 1.6 2.9 3.2 6.5 3.2s6.5-1.6 6.5-3.2v-4.2L12 15.3z" fill="currentColor"/></svg>',
+ 'linkedin': '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="3.5" fill="currentColor"/><rect x="6.2" y="10" width="2.6" height="7.8" fill="var(--icon-bg)"/><circle cx="7.5" cy="7" r="1.6" fill="var(--icon-bg)"/><path d="M10.8 10h2.5v1.2c.5-.8 1.4-1.4 2.7-1.4 2 0 3 1.2 3 3.6v4.4h-2.6v-4c0-1.2-.4-1.8-1.4-1.8s-1.6.7-1.6 1.9v3.9h-2.6z" fill="var(--icon-bg)"/></svg>'}
 def links(p):
     out = []
     if p.get('email'): out.append(f'<a class="ic" href="mailto:{p["email"]}" aria-label="Email {e(p["name"])}" title="{p["email"]}">{ICON["email"]}</a>')
@@ -203,7 +204,7 @@ def links(p):
 def card(p, i, r='{r}'):
     face = (f'<div class="face"><img src="{r}assets/team/{p["photo"]}" alt="{e(p["name"])}" width="400" height="400" loading="lazy"></div>'
             if p.get('photo') else '<div class="face empty" aria-hidden="true"></div>')
-    return f'<li class="person" data-r style="--i:{i}">{face}<b>{e(p["name"])}</b><span>{e(p["role"])}</span>{links(p)}</li>'
+    return f'<li class="person" data-r style="--i:{i}">{face}<b>{e(p["name"]).replace("-", "\u2011")}</b><span>{e(p["role"])}</span>{links(p)}</li>'
 pi_links = f'<a class="btn" href="mailto:{PI["email"]}">{PI["email"]}</a>' + (f'<a class="btn ghost" href="{PI["scholar"]}">Google Scholar</a>' if PI.get('scholar') else '')
 def grp(i, n, ps, c=''):
     return f'<div><h2 id="g{i}" data-r>{n}</h2><ul class="people{c}">{"".join(card(p, j) for j, p in enumerate(ps))}</ul></div>'
