@@ -281,14 +281,14 @@ ct = f'''<section class="phead"><div class="wrap"><h1 data-r>Contact</h1>
   <p class="lead" data-r style="--i:1">For research collaboration, student positions and visits, write to ASL's principal investigator.</p></div></section>
 <section class="sec contact" style="padding-top:0"><div class="wrap">
   <div>
+    <div class="card-pi" data-r><div class="face"><img src="{{r}}assets/team/{PI["photo"]}" alt="{e(PI["name"])}" width="600" height="600"></div>
+      <div><b>{e(PI["name"])}</b><span>{e(PI["role"])}</span>{links(PI, mail=False)}</div></div>
     <ul class="ways">
       <li data-r><a href="mailto:{CONTACT}"><i>{ICON["email"]}</i><span>Email</span><b>{CONTACT}</b></a></li>
       <li data-r style="--i:1"><a href="tel:{PI["phone"].replace(" ", "")}"><i>{ICON["phone"]}</i><span>Phone</span><b>{PI["phone"]}</b></a></li>
       <li data-r style="--i:2"><a href="https://www.google.com/maps/search/?api=1&amp;query=UAE+University+Al+Ain"><i>{ICON["pin"]}</i><span>Visit</span><b>College of Computing and AI, UAE University, Al Ain</b></a></li>
       <li data-r style="--i:3"><div><i>{ICON["box"]}</i><span>Mail</span><b>P.O. Box 15551, Al Ain, United Arab Emirates</b></div></li>
     </ul>
-    <div class="card-pi" data-r><div class="face"><img src="{{r}}assets/team/{PI["photo"]}" alt="{e(PI["name"])}" width="600" height="600"></div>
-      <div><b>{e(PI["name"])}</b><span>{e(PI["role"])}</span>{links(PI, mail=False)}</div></div>
   </div>
   <div class="coupon" data-r style="--i:1"><h2>Join ASL</h2><p class="sub">Tell us who you are and which direction interests you. The form opens an email to {e(PI["name"])}, ready to send.</p>
     <form id="join-form" data-to="{CONTACT}" novalidate>

@@ -459,3 +459,5 @@ p{text-wrap:pretty}
 .people>.person>*{min-width:0}
 .people>.person .icons{margin-top:0;align-self:start}
 }
+.contact .card-pi{margin:0 0 clamp(20px,2.5vw,32px)}
+@media (max-width:900px){.pi-photo{aspect-ratio:auto;min-height:0}.pi-photo img{position:static;display:block;width:100%;height:auto;aspect-ratio:1/1}}
