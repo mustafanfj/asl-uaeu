@@ -34,7 +34,7 @@ def page(path, title, desc, body, active, cta=True):
     r = '../' * depth
     links = ''.join(f'<li><a href="{r}{h}"{" aria-current=\"page\"" if h == active else ""}>{n}</a></li>' for h, n in NAV)
     cta_band = f'''<section class="cta" aria-labelledby="cta-h"><div class="wrap">
-  <div><h2 id="cta-h">Work with us</h2><p>Students, researchers and partners: write to the lab's principal investigator, {e(PI["name"])}.</p></div>
+  <div><h2 id="cta-h">Work with us</h2><p>Students, researchers and partners: write to ASL's principal investigator, {e(PI["name"])}.</p></div>
   <a class="btn" href="{r}contact.html">Get in touch</a></div></section>''' if cta else ''
     out = f'''<!doctype html>
 <html lang="en" class="no-js">
@@ -68,7 +68,7 @@ def page(path, title, desc, body, active, cta=True):
   <div class="cols">
     <div><b>Lab</b>{''.join(f'<a href="{r}{h}">{n}</a>' for h, n in NAV[1:])}</div>
     <div><b>Research</b>{''.join(f'<a href="{r}research/{t["id"]}.html">{e(t["short"])}</a>' for t in tracks)}</div>
-    <div><b>Contact</b><a href="mailto:{CONTACT}">{CONTACT}</a><span>{e(PI["name"])}, Principal Investigator</span></div>
+    <div><b>Contact</b><a href="mailto:{CONTACT}">{CONTACT}</a><a href="tel:{PI["phone"].replace(" ", "")}">{PI["phone"]}</a><span>{e(PI["name"])}, Principal Investigator</span></div>
     <div><b>Visit</b><span>College of Computing and AI<br>UAE University, Al Ain<br>Abu Dhabi, United Arab Emirates</span><a href="https://www.uaeu.ac.ae/en/">uaeu.ac.ae</a></div>
   </div>
   <p class="credits">{CREDITS.replace('href="', 'href="')}</p>
@@ -194,10 +194,13 @@ for i, t in enumerate(tracks):
 ICON = {
  'email': '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6.5h18v11H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m3.5 7 8.5 6.5L20.5 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
  'scholar': '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3 1.5 9 12 15l10.5-6z" fill="currentColor"/><path d="M5.5 11.6v4.2c0 1.6 2.9 3.2 6.5 3.2s6.5-1.6 6.5-3.2v-4.2L12 15.3z" fill="currentColor"/></svg>',
+ 'phone': '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.1 6.1l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+ 'pin': '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.6" fill="currentColor"/></svg>',
+ 'box': '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3.5 8 12 3.5 20.5 8v8L12 20.5 3.5 16z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3.5 8 12 12.5 20.5 8M12 12.5v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
  'linkedin': '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="3.5" fill="currentColor"/><rect x="6.2" y="10" width="2.6" height="7.8" fill="var(--icon-bg)"/><circle cx="7.5" cy="7" r="1.6" fill="var(--icon-bg)"/><path d="M10.8 10h2.5v1.2c.5-.8 1.4-1.4 2.7-1.4 2 0 3 1.2 3 3.6v4.4h-2.6v-4c0-1.2-.4-1.8-1.4-1.8s-1.6.7-1.6 1.9v3.9h-2.6z" fill="var(--icon-bg)"/></svg>'}
-def links(p):
+def links(p, mail=True):
     out = []
-    if p.get('email'): out.append(f'<a class="ic" href="mailto:{p["email"]}" aria-label="Email {e(p["name"])}" title="{p["email"]}">{ICON["email"]}</a>')
+    if mail and p.get('email'): out.append(f'<a class="ic" href="mailto:{p["email"]}" aria-label="Email {e(p["name"])}" title="{p["email"]}">{ICON["email"]}</a>')
     if p.get('scholar'): out.append(f'<a class="ic" href="{p["scholar"]}" aria-label="{e(p["name"])} on Google Scholar" title="Google Scholar">{ICON["scholar"]}</a>')
     if p.get('linkedin'): out.append(f'<a class="ic" href="{p["linkedin"]}" aria-label="{e(p["name"])} on LinkedIn" title="LinkedIn">{ICON["linkedin"]}</a>')
     return f'<div class="icons">{"".join(out)}</div>' if out else ''
@@ -214,8 +217,10 @@ gl = (f'<section class="group" aria-labelledby="g0"><div class="wrap">{grp(0, "F
 ppl = f'''<section class="phead"><div class="wrap"><h1 data-r>People</h1>
   <p class="lead" data-r style="--i:1">Faculty, postdoctoral fellows and students of the College of Computing and AI, working with partners in six countries.</p></div></section>
 <section class="group" aria-labelledby="g-pi"><div class="wrap"><h2 id="g-pi" data-r>Principal investigator</h2>
-  <div class="pi" data-r><div class="face"><img src="{{r}}assets/team/{PI["photo"]}" alt="{e(PI["name"])}" width="400" height="400"></div>
-  <div><h3>{e(PI["name"])}</h3><p class="pi-role">{e(PI["role"])}</p>{links(PI)}</div></div></div></section>
+  <div class="pi" data-r><div class="pi-photo"><img src="{{r}}assets/team/{PI["photo"]}" alt="{e(PI["name"])}" width="600" height="600"></div>
+  <div class="pi-text"><h3>{e(PI["name"])}</h3><p class="pi-role">{e(PI["role"])}</p><p class="pi-title">{e(PI["title"])}</p>
+    <ul class="pi-contact"><li><a href="mailto:{PI["email"]}">{ICON["email"]}<span>{PI["email"]}</span></a></li><li><a href="tel:{PI["phone"].replace(" ", "")}">{ICON["phone"]}<span>{PI["phone"]}</span></a></li></ul>
+    {links(PI, mail=False)}</div></div></div></section>
 {gl}'''
 page('people.html', 'People · Autonomous Systems Lab', 'Faculty, postdoctoral fellows and students of the Autonomous Systems Lab, UAE University.', ppl, 'people.html')
 
@@ -226,7 +231,7 @@ years = {}
 for p in allp: years.setdefault(p['date'][:4], []).append(p)
 yrs = ''.join(f'<section class="year" aria-labelledby="y{y}"><h2 id="y{y}" data-r>{y}</h2>{papers_html(ps, True)}</section>' for y, ps in years.items())
 pubs = f'''<section class="phead"><div class="wrap"><h1 data-r>Publications</h1>
-  <p class="lead" data-r style="--i:1">Papers by the lab's investigators since September 2025. Choose a direction to narrow the list.</p></div></section>
+  <p class="lead" data-r style="--i:1">Papers by ASL's investigators since September 2025. Choose a direction to narrow the list.</p></div></section>
 <section class="sec" style="padding-top:0"><div class="wrap">
   <div class="filters" role="group" aria-label="Filter by research direction">{btns}<p class="count sr-only" aria-live="polite">{len(allp)} papers</p></div>
   {yrs}
@@ -244,7 +249,7 @@ def stamp(n):
     return f'<div class="stamp"><b>{y}</b><span>{e(rest)}</span>{"<em>Coming up</em>" if n.get("upcoming") else ""}</div>'
 nl = ''.join(f'''<li>{stamp(n)}<div class="entry"><div data-r>{news_media(n)}</div><div><h2 data-r>{e(n["title"])}</h2><p data-r style="--i:1">{e(n["text"])}</p></div></div></li>''' for n in news)
 nws = f'''<section class="phead"><div class="wrap"><h1 data-r>News</h1>
-  <p class="lead" data-r style="--i:1">Funding, exhibitions, patents and milestones from the lab.</p></div></section>
+  <p class="lead" data-r style="--i:1">Funding, exhibitions, patents and milestones from ASL.</p></div></section>
 <section class="sec" style="padding-top:0"><div class="wrap"><ol class="timeline">{nl}</ol></div></section>'''
 page('news.html', 'News · Autonomous Systems Lab', 'News from the Autonomous Systems Lab, UAE University.', nws, 'news.html')
 
@@ -273,23 +278,25 @@ page('positions.html', 'Open positions · Autonomous Systems Lab', 'PhD and post
 # ---------- contact
 opts = ''.join(f'<option>{e(t["name"])}</option>' for t in tracks)
 ct = f'''<section class="phead"><div class="wrap"><h1 data-r>Contact</h1>
-  <p class="lead" data-r style="--i:1">For research collaboration, student positions and visits, write to the lab's principal investigator.</p></div></section>
+  <p class="lead" data-r style="--i:1">For research collaboration, student positions and visits, write to ASL's principal investigator.</p></div></section>
 <section class="sec contact" style="padding-top:0"><div class="wrap">
-  <div data-r>
-    <div class="photo"><img src="{{r}}assets/img/make-it-in-the-emirates.jpg" alt="Dr. Mobeen Ur Rehman with a lab member at the Agri-Sensei stand, Make it in the Emirates" width="1020" height="1800"></div>
-    <div class="card-pi"><div class="face"><img src="{{r}}assets/team/{PI["photo"]}" alt="{e(PI["name"])}" width="400" height="400"></div>
-      <div><h2 style="font-size:var(--lead)">{e(PI["name"])}</h2><p>{e(PI["role"])}</p><p><a href="mailto:{CONTACT}"><b>{CONTACT}</b></a></p></div></div>
-    <dl class="addr"><div><dt>Address</dt><dd>College of Computing and AI<br>UAE University, Al Ain<br>Abu Dhabi, United Arab Emirates</dd></div>
-      <div><dt>Email</dt><dd><a href="mailto:{CONTACT}">{CONTACT}</a></dd></div>
-      <div><dt>On the map</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=UAE+University+Al+Ain">UAE University, Al Ain</a></dd></div></dl>
+  <div>
+    <ul class="ways">
+      <li data-r><a href="mailto:{CONTACT}"><i>{ICON["email"]}</i><span>Email</span><b>{CONTACT}</b></a></li>
+      <li data-r style="--i:1"><a href="tel:{PI["phone"].replace(" ", "")}"><i>{ICON["phone"]}</i><span>Phone</span><b>{PI["phone"]}</b></a></li>
+      <li data-r style="--i:2"><a href="https://www.google.com/maps/search/?api=1&amp;query=UAE+University+Al+Ain"><i>{ICON["pin"]}</i><span>Visit</span><b>College of Computing and AI, UAE University, Al Ain</b></a></li>
+      <li data-r style="--i:3"><div><i>{ICON["box"]}</i><span>Mail</span><b>P.O. Box 15551, Al Ain, United Arab Emirates</b></div></li>
+    </ul>
+    <div class="card-pi" data-r><div class="face"><img src="{{r}}assets/team/{PI["photo"]}" alt="{e(PI["name"])}" width="600" height="600"></div>
+      <div><b>{e(PI["name"])}</b><span>{e(PI["role"])}</span>{links(PI, mail=False)}</div></div>
   </div>
-  <div class="coupon" data-r style="--i:1"><h2>Join the lab</h2><p class="sub">Tell us who you are and which direction interests you. The form opens an email to {e(PI["name"])}, ready to send.</p>
+  <div class="coupon" data-r style="--i:1"><h2>Join ASL</h2><p class="sub">Tell us who you are and which direction interests you. The form opens an email to {e(PI["name"])}, ready to send.</p>
     <form id="join-form" data-to="{CONTACT}" novalidate>
       <label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" placeholder="Fatima Al Mansoori…" required>
       <label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" spellcheck="false" placeholder="name@uaeu.ac.ae…" required>
       <label for="f-track">Research direction</label><select id="f-track" name="track">{opts}<option>Not sure yet</option></select>
       <label for="f-msg">Message</label><textarea id="f-msg" name="message" placeholder="Your background and what you would like to work on…"></textarea>
-      <p class="err" role="alert"></p><button class="btn" type="submit">Write to the lab</button>
+      <p class="err" role="alert"></p><button class="btn" type="submit">Write to ASL</button>
     </form></div>
 </div></section>'''
 page('contact.html', 'Contact · Autonomous Systems Lab', 'Contact the Autonomous Systems Lab at UAE University.', ct, 'contact.html', cta=False)
